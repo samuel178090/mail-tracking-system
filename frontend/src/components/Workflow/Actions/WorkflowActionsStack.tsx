@@ -1,5 +1,4 @@
 import React, { useState, useEffect, Fragment, EffectCallback, useRef } from "react";
-import ReactToPrint from "react-to-print";
 import { useReactToPrint } from 'react-to-print';
 
 import { useParams, Link, useNavigate } from "react-router-dom";
@@ -85,7 +84,7 @@ const WorkflowActionsStack = () => {
     }, []);
 
     const handlePrint = useReactToPrint({
-        content: () => componentRef.current,
+        contentRef: componentRef,
     });
 
     const handleCloseHelpDialog = () => {
