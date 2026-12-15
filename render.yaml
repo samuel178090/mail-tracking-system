@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: mail-tracking-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DB_USERNAME
+        value: root
+      - key: DB_PASSWORD
+        generateValue: false
+      - key: DB_NAME
+        value: correspondence
+      - key: JWT_AUTH_SECRET
+        generateValue: true
+      - key: JWT_ACC_ACTIVATE
+        generateValue: true
+      - key: JWT_FORGOT_PASSWORD_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://your-netlify-app.netlify.app
+      - key: ACTIONS_ATTACHMENTS_DIRECTORY
+        value: https://your-render-app.onrender.com/static/actions_attachments/
+      - key: AVATARS_DIRECTORY
+        value: https://your-render-app.onrender.com/static/avatars/
+      - key: NODE_ENV
+        value: production
