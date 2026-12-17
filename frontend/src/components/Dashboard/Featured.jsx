@@ -31,21 +31,21 @@ const Featured = () => {
             <div className="itemTitle">Inbox</div>
             <div className="itemResult negative">
               <KeyboardArrowDownIcon fontSize="small" />
-              <div className="resultAmount">$12.4k</div>
+              <div className="resultAmount">Pending</div>
             </div>
           </div>
           <div className="item">
             <div className="itemTitle">Follow up</div>
             <div className="itemResult positive">
               <KeyboardArrowUpOutlinedIcon fontSize="small" />
-              <div className="resultAmount">$12.4k</div>
+              <div className="resultAmount">Active</div>
             </div>
           </div>
           <div className="item">
             <div className="itemTitle">CC</div>
             <div className="itemResult positive">
               <KeyboardArrowUpOutlinedIcon fontSize="small" />
-              <div className="resultAmount">$12.4k</div>
+              <div className="resultAmount">Active</div>
             </div>
           </div>
         </div>

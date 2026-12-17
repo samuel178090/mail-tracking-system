@@ -93,7 +93,7 @@ const Aside = ({ collapsed, setCollapsed, toggled, handleToggleSidebar }) => {
                             />
                         </IconButton>
                     </Tooltip>
-                    {/* Ratoon system */}
+                    {!collapsed && <span style={{ color: '#adadad', fontSize: '13px', fontWeight: 'bold', letterSpacing: '1px' }}>CORRESPONDENCE SYSTEM</span>}
                 </div>
             </SidebarHeader>
 
