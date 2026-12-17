@@ -478,7 +478,7 @@ const getProperThumbnail = (attachment: any) => {
 
     if (imageTypes.includes(subtype)) {
         // then the file is an image, so return its dataURL to be shown on the browser
-        return `http://localhost:5000/static/actions_attachments/${attachment.fileName}`
+        return `${process.env.REACT_APP_UPLOADS_URL}actions_attachments/${attachment.fileName}`
     }
     else if (docTypes.includes(subtype) || docTypes.includes(fileExtension)) {
         return "https://i.imgur.com/3o1fJ7R.png";

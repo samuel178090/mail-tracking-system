@@ -27,7 +27,7 @@ app.use(fileUpload({
     useTempFiles: true, //Instead of keeping the uploaded files in the memory, we will keep the uploaded files inside the 'tmp' directory until they are transferred to their final destination (ex: public/uploads)
     tempFileDir: path.join(__dirname, "../", "tmp"),
     createParentPath: true, //Automatically creates the directory path specified in .mv(filePathName) if it is not created
-    limits: { fileSize: filesConfig.MAX_UPLOAD_SIZE },
+    limits: { fileSize: filesConfig.MAX_UPLOAD_SIZE } as any,
     // abortOnLimit: false, //Returns a HTTP 413 when the file is bigger than the size limit if true. Otherwise, it will add a truncated = true to the resulting file structure. (default is false)
     // responseOnLimit: `File size limit (${maxFileSize}) has been reached.`,
     // limitHandler: function(req, res, next) {
@@ -56,8 +56,7 @@ app.use("/static", express.static(path.join(__dirname, "../public"))); //to serv
 app.use(cookieParser()); //for parisng the cookie string for all requests
 app.use(morgan('dev')); //create new morgan logger middleware function
 app.use(cors({
-    origin: 'http://localhost:3000',
-    // methods: ['POST', 'PUT', 'GET', 'OPTIONS', 'HEAD'],
+    origin: process.env.CLIENT_URL,
     credentials: true
 })); // Cross-Origin Resource Sharing
 
@@ -145,10 +144,9 @@ db.sequelize
             // console.log("Now I will instantiate of Server class");
 
             const io = new Server(server, {
-                pingTimeout: 20000, //waits 20seconds. If no one sends something, it closes the connection to save the bandwidth.
+                pingTimeout: 20000,
                 cors: {
-                    origin: "http://localhost:3000",
-                    // methods: ["GET", "POST"],
+                    origin: process.env.CLIENT_URL,
                 }
             });
             // console.log(server);

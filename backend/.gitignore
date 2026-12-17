@@ -4,3 +4,4 @@ actions_attachments/
 .env
 hashpass.js
 npm-install-backend.log
+build/

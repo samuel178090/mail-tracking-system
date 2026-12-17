@@ -4,13 +4,11 @@ module.exports = {
   "development": {
     "username": process.env.DB_USERNAME,
     "password": process.env.DB_PASSWORD,
-    // "password": "root",
     "database": process.env.DB_NAME,
-    "host": "127.0.0.1",
-    // "host": "192.168.1.224",
+    "host": process.env.DB_HOST || "127.0.0.1",
+    "port": process.env.DB_PORT || 3306,
     "dialect": "mysql",
-    "dialectOptions": {
-    },
+    "dialectOptions": {},
     "timezone": "+02:00"
   },
   "test": {
@@ -21,13 +19,13 @@ module.exports = {
     "dialect": "mysql"
   },
   "production": {
-    "username": "root",
-    "password": null,
-    "database": "database_production",
-    "host": "127.0.0.1",
+    "username": process.env.DB_USERNAME,
+    "password": process.env.DB_PASSWORD,
+    "database": process.env.DB_NAME,
+    "host": process.env.DB_HOST || "127.0.0.1",
+    "port": process.env.DB_PORT || 3306,
     "dialect": "mysql",
-    "dialectOptions": {
-    },
+    "dialectOptions": {},
     "timezone": "+02:00"
   }
 }

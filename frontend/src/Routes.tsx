@@ -29,8 +29,8 @@ import CreateWorkflow from './components/Workflow/CreateWorkflow/CreateWorkflow'
 import WorkflowActionsStack from "./components/Workflow/Actions/WorkflowActionsStack";
 // ----------- Workflow Tables --------------------------
 import InboxPage from "./components/Workflow/TablesViews/InboxPage";
-import CcPage from "./components/Workflow/TablesViews/CCPage";
-import FollowupPage from "./components/Workflow/TablesViews/FollowUpPage";
+import CCPage from "./components/Workflow/TablesViews/CCPage";
+import FollowUpPage from "./components/Workflow/TablesViews/FollowUpPage";
 import ArchivePage from "./components/Workflow/TablesViews/ArchivePage";
 // ----------- Chat --------------------------
 import ChatAuth from "./components/Chat/ChatAuth";
@@ -76,8 +76,8 @@ const AppRoutes = (props: Props) => {
                     <Route path="/create-workflow" element={<CreateWorkflow />} />
                     <Route path="/actions/:workflowId" element={<WorkflowActionsStack />} />
                     <Route path="/workflow/inbox" element={<InboxPage />} />
-                    <Route path="/workflow/cc" element={<CcPage />} />
-                    <Route path="/workflow/follow-up" element={<FollowupPage />} />
+                    <Route path="/workflow/cc" element={<CCPage />} />
+                    <Route path="/workflow/follow-up" element={<FollowUpPage />} />
                     <Route path="/workflow/archive" element={<ArchivePage />} />
                     <Route path="/update-employee-info" element={<PersonalPage />} />
                     <Route path="/employees" element={<ShowEmployees />} />
