@@ -1,1 +1,1 @@
-export const uploadsURL = "http://localhost:5000/static";
+export const uploadsURL = process.env.REACT_APP_UPLOADS_URL || "http://localhost:5000/static";

@@ -335,12 +335,10 @@ export const verifyCodeToResetForgottenPassword = async (req: Request, res: Resp
     // cookie(name, value, options).
     // status 202: accepted
     res.status(202).cookie('access-token', accessToken, {
-        // domain: "http://localhost",
-        // sameSite: "lax",
-        maxAge: 60 * 60 * 24 * 1000,  // = 1 days in milliseconds
-        // maxAge converts to expires (here cookie will be removed after 7 days)
+        maxAge: 60 * 60 * 24 * 1000,
         httpOnly: true,
-        // secure: true // limits the scope of the cookie to "secure" channels.
+        secure: true,
+        sameSite: 'none',
     });
 
     return res.json({
@@ -440,31 +438,11 @@ export const loginUser = async (req: Request, res: Response, next: NextFunction)
     // cookie(name, value, options).
     // status 202: accepted
     res.status(202).cookie('access-token', accessToken, {
-        // domain: "http://localhost",
-        // sameSite: "lax",
-        maxAge: 60 * 60 * 24 * 1000,  // = 1 days in milliseconds
-        // maxAge converts to expires (here cookie will be removed after 7 days)
+        maxAge: 60 * 60 * 24 * 1000,
         httpOnly: true,
-        // secure: true // limits the scope of the cookie to "secure" channels.
-    });
-
-    // If you close the tab, or close the whole browser and shutdown the laptop,
-    // the cookie will still be stored in your device until it expires or removed by you.
-
-    /*
-        httpOnly:true makes the cookie cannot be accessed through client-side script. As a result, even if a cross-site scripting (XSS) flaw exists, and a user accidentally accesses a link that exploits this flaw, the browser will not reveal the cookie to a third party.
-    */
-
-    return res.json({
-        message: 'successfully logged in to account',
-        type: "success",
-        tokenData: payload,
-        employeeCurrentPositionId: lastLoginPositionId
-    });
-}
-
-// ======================================================================
-export const logoutUser = async (req: Request, res: Response) => {
+        secure: true,
+        sameSite: 'none',
+    }); = async (req: Request, res: Response) => {
     // remove the cookie whose name is "access-token" from the server:
     res.status(202).clearCookie('access-token').send("access-token Cleared");
 }
