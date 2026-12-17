@@ -139,7 +139,7 @@ db.sequelize
         const server = app.listen(port, () => {
             // A node http.Server is returned and stored in `const server = `
             console.log(colors.bgYellow.black(`Server running on port ${port}`));
-            console.log(colors.bgGreen.black(`connected to Database: ${config.development.database}`));
+            console.log(colors.bgGreen.black(`connected to Database: ${config[process.env.NODE_ENV || 'development'].database}`));
 
             // console.log("Now I will instantiate of Server class");
 
