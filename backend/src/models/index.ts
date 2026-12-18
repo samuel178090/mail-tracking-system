@@ -25,7 +25,7 @@ fs
     // So, in our case: __dirname will return:
     // D:\development\graduation-project-correspondence\backend\src\models.
     // and basename will be: index.ts
-    return (file.indexOf('.') !== 0) && (file !== basename) && (file.slice(-3) === '.ts');
+    return (file.indexOf('.') !== 0) && (file !== basename) && (file.slice(-3) === '.js' || file.slice(-3) === '.ts');
   })
   .forEach((file: any) => {
     // Iterate over the files and for each file, call the function that creates the model:
